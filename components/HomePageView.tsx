@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowDown, ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import SiteShell from '@/components/SiteShell';
+import CafeServiceCards from '@/components/CafeServiceCards';
 import HeroConsult from '@/components/HeroConsult';
 import HeroSlider from '@/components/HeroSlider';
 import { company, services } from '@/lib/company';
@@ -117,6 +118,7 @@ export default function HomePageView({ content }: { content: SiteContent }) {
                 </div>
               </Link>
             ))}
+            <CafeServiceCards heading="h3" />
           </div>
         </div>
       </section>

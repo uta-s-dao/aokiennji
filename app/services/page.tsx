@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import SiteShell from '@/components/SiteShell';
+import CafeServiceCards from '@/components/CafeServiceCards';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ConsultationLinks from '@/components/ConsultationLinks';
 import { services } from '@/lib/company';
@@ -50,6 +51,7 @@ export default function Services() {
                 </Link>
               );
             })}
+            <CafeServiceCards heading="h2" />
           </div>
         </div>
       </section>
