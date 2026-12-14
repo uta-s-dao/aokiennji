@@ -9,6 +9,9 @@ const config: NextConfig = {
   outputFileTracingExcludes: {
     '/*': ['./.data/**/*', './.env*', './.local-admin.txt'],
   },
+  async rewrites() {
+    return [{ source: '/cafe', destination: '/cafe/index.html' }];
+  },
   async headers() {
     return [
       {
