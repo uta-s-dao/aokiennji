@@ -9,7 +9,13 @@ export default {
       url.pathname = '/cafe';
       return Response.redirect(url, 308);
     }
-    if (url.pathname === '/cafe') {
+    if (url.pathname === '/cafe/lemon-cider/' || url.pathname === '/cafe/lemon-cider/index.html') {
+      url.pathname = '/cafe/lemon-cider';
+      return Response.redirect(url, 308);
+    }
+    if (url.pathname === '/cafe/lemon-cider') {
+      url.pathname = '/lemon-cider/index.html';
+    } else if (url.pathname === '/cafe') {
       url.pathname = '/index.html';
     } else if (url.pathname.startsWith('/cafe/')) {
       url.pathname = url.pathname.slice('/cafe'.length);

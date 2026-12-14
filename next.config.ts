@@ -10,7 +10,10 @@ const config: NextConfig = {
     '/*': ['./.data/**/*', './.env*', './.local-admin.txt'],
   },
   async rewrites() {
-    return [{ source: '/cafe', destination: '/cafe/index.html' }];
+    return [
+      { source: '/cafe', destination: '/cafe/index.html' },
+      { source: '/cafe/lemon-cider', destination: '/cafe/lemon-cider/index.html' },
+    ];
   },
   async headers() {
     return [

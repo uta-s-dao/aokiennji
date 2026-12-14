@@ -1,7 +1,10 @@
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const slides = [...document.querySelectorAll('.slide')];
-const playback = document.querySelector('.playback');
+const hero = document.querySelector('.hero');
+const slides = [...hero.querySelectorAll('.slide')];
+const playback = hero.querySelector('.playback');
+const playOnce = hero.hasAttribute('data-play-once');
 let slideIndex = 0;
+let steps = 0;
 let interval;
 let paused = false;
 
@@ -13,19 +16,26 @@ function changeSlide(index) {
   slides[slideIndex].removeAttribute('aria-hidden');
 }
 
+function advanceSlide() {
+  changeSlide((slideIndex + 1) % slides.length);
+  if (playOnce && ++steps >= slides.length) clearInterval(interval);
+}
+
 function syncPlayback() {
   clearInterval(interval);
-  playback.hidden = motionPreference.matches;
-  playback.textContent = paused ? '写真の切り替えを再開' : '写真の切り替えを止める';
-
+  if (playback) {
+    playback.hidden = motionPreference.matches;
+    playback.setAttribute('aria-label', paused ? '背景写真を再生' : '背景写真を一時停止');
+    playback.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+  }
   if (motionPreference.matches) {
     changeSlide(0);
-  } else if (!paused && !document.hidden) {
-    interval = setInterval(() => changeSlide((slideIndex + 1) % slides.length), 6500);
+  } else if (!paused && !document.hidden && (!playOnce || steps < slides.length)) {
+    interval = setInterval(advanceSlide, playOnce ? 1050 : 5700);
   }
 }
 
-playback.addEventListener('click', () => {
+playback?.addEventListener('click', () => {
   paused = !paused;
   syncPlayback();
 });
@@ -34,7 +44,7 @@ document.addEventListener('visibilitychange', syncPlayback);
 syncPlayback();
 
 const viewer = document.querySelector('.viewer');
-if (typeof viewer.showModal === 'function') {
+if (typeof viewer?.showModal === 'function') {
   const closeButton = viewer.querySelector('.viewer-close');
   const photo = viewer.querySelector('img');
   const caption = viewer.querySelector('figcaption');
@@ -96,7 +106,9 @@ menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria
 navigation.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link || !mobileNavigation.matches) return;
-  const section = document.querySelector(link.hash);
+  const section = link.pathname === location.pathname && link.hash
+    ? document.getElementById(link.hash.slice(1))
+    : null;
   if (section) {
     section.setAttribute('tabindex', '-1');
     section.focus({ preventScroll: true });
