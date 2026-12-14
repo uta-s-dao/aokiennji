@@ -79,3 +79,36 @@ if (typeof viewer.showModal === 'function') {
   });
   viewer.addEventListener('close', () => opener?.focus());
 }
+
+const masthead = document.querySelector('.masthead');
+const menuToggle = masthead.querySelector('.menu-toggle');
+const navigation = document.querySelector('#main-navigation');
+const mobileNavigation = window.matchMedia('(max-width: 38rem)');
+
+function setMenu(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+}
+
+masthead.dataset.menuReady = '';
+menuToggle.hidden = false;
+menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+navigation.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (!link || !mobileNavigation.matches) return;
+  const section = document.querySelector(link.hash);
+  if (section) {
+    section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+  }
+  setMenu(false);
+});
+document.addEventListener('click', (event) => {
+  if (!masthead.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+  setMenu(false);
+  menuToggle.focus();
+});
+mobileNavigation.addEventListener('change', () => setMenu(false));
